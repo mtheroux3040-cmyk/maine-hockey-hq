@@ -1,17 +1,16 @@
 name: Update Schedules
 
 on:
-
   workflow_dispatch:
-
-  schedule:
-    - cron: '0 */6 * * *'
 
 jobs:
 
   update:
 
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
 
     steps:
 
@@ -20,6 +19,7 @@ jobs:
 
       - name: Set Up Python
         uses: actions/setup-python@v5
+
         with:
           python-version: '3.12'
 
@@ -28,6 +28,7 @@ jobs:
           python scripts/update_games.py
 
       - name: Commit Changes
+
         run: |
 
           git config user.name github-actions
@@ -35,7 +36,7 @@ jobs:
 
           git add games.json
 
-          git diff --cached --quiet || \
-          git commit -m "Auto update schedules"
-
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto update schedules"
+            git push
+          fi
