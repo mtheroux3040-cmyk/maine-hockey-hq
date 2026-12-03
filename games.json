@@ -45,7 +45,7 @@ h1{
 
 .grid{
   display:grid;
-  grid-template-columns:300px 1fr 320px;
+  grid-template-columns:280px 1fr 280px;
   gap:20px;
 }
 
@@ -67,27 +67,28 @@ input,select{
 button{
   width:100%;
   padding:10px;
-  border:none;
-  border-radius:8px;
   background:#475569;
   color:white;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
 }
 
 .game{
   background:var(--card);
   padding:12px;
   border-radius:10px;
-  margin-top:10px;
+  margin-top:12px;
 }
 
 .dateHeader{
   color:var(--accent);
-  margin-top:30px;
+  margin-top:25px;
   border-bottom:1px solid #475569;
-  padding-bottom:5px;
+  padding-bottom:6px;
 }
 
-.teamName{
+.team{
   font-weight:bold;
 }
 
@@ -97,24 +98,13 @@ button{
 
 .small{
   color:var(--sub);
-  font-size:.9rem;
-}
-
-.linkButton{
-  display:inline-block;
-  margin-top:6px;
-  padding:6px 10px;
-  background:#475569;
-  border-radius:6px;
-  text-decoration:none;
-  color:white;
 }
 
 @media(max-width:1200px){
 
- .grid{
-   grid-template-columns:1fr;
- }
+  .grid{
+    grid-template-columns:1fr;
+  }
 
 }
 
@@ -152,7 +142,10 @@ placeholder="04005"
 Save Address
 </button>
 
-<p id="savedAddress" class="small">
+<p
+id="savedAddress"
+class="small"
+>
 No address saved
 </p>
 
@@ -196,22 +189,6 @@ UNE Women
 
 </select>
 
-<hr>
-
-<h3>Streaming</h3>
-
-<div>
-✅ NESN 360
-</div>
-
-<div>
-✅ FloSports
-</div>
-
-<div>
-✅ ESPN+
-</div>
-
 </div>
 
 <!-- CENTER -->
@@ -235,46 +212,56 @@ Loading schedules...
 <div class="panel">
 
 <h2>
-Schedule Sources
+Streaming
 </h2>
 
-<div class="small">
+<div>
 
-Boston Bruins<br>
-Boston Fleet<br>
-Maine Mariners<br>
-UMaine Men<br>
-UMaine Women<br>
-UNE Men<br>
-UNE Women
+✅ NESN 360
+
+<br><br>
+
+✅ FloSports
+
+<br><br>
+
+✅ ESPN+
 
 </div>
 
 <hr>
 
 <h2>
-Future Features
+Included Teams
 </h2>
 
 <div class="small">
 
-✓ Standings
+Boston Bruins
 
 <br>
 
-✓ Distance calculations
+Boston Fleet
 
 <br>
 
-✓ Google Maps
+Maine Mariners
 
 <br>
 
-✓ Live updates
+UMaine Men
 
 <br>
 
-✓ Nearby game finder
+UMaine Women
+
+<br>
+
+UNE Men
+
+<br>
+
+UNE Women
 
 </div>
 
@@ -293,7 +280,9 @@ async function loadGames(){
     try{
 
         const response =
-        await fetch("games.json");
+        await fetch(
+        "games.json"
+        );
 
         games =
         await response.json();
@@ -301,14 +290,14 @@ async function loadGames(){
         renderGames();
 
     }
-    catch(err){
+    catch(error){
 
         document
         .getElementById(
         "gamesList"
         )
         .innerHTML =
-        "Cannot load games.json";
+        "Unable to load games.json";
 
     }
 
@@ -317,18 +306,20 @@ async function loadGames(){
 function renderGames(){
 
     const selected =
+
     document
     .getElementById(
     "teamFilter"
     )
     .value;
 
-    let filtered =
+    const filtered =
 
     selected === "all"
     ? games
     : games.filter(
-      g => g.team === selected
+      game =>
+      game.team === selected
     );
 
     filtered.sort(
@@ -338,7 +329,6 @@ function renderGames(){
     );
 
     let html = "";
-
     let currentDate = "";
 
     filtered.forEach(game=>{
@@ -361,11 +351,13 @@ function renderGames(){
             game.date;
 
             html +=
+
             `
             <h3 class="dateHeader">
             ${prettyDate}
             </h3>
             `;
+
         }
 
         html +=
@@ -373,7 +365,7 @@ function renderGames(){
         `
         <div class="game">
 
-        <div class="teamName">
+        <div class="team">
         ${game.team}
         </div>
 
@@ -390,14 +382,15 @@ function renderGames(){
         </div>
 
         </div>
+
         `;
 
     });
 
     if(filtered.length===0){
 
-      html =
-      "No games found.";
+        html =
+        "No games found.";
 
     }
 
@@ -405,7 +398,8 @@ function renderGames(){
     .getElementById(
     "gamesList"
     )
-    .innerHTML = html;
+    .innerHTML =
+    html;
 
 }
 
@@ -421,6 +415,7 @@ renderGames
 function saveAddress(){
 
     const address =
+
     document
     .getElementById(
     "address"
@@ -445,20 +440,19 @@ function saveAddress(){
 
 const saved =
 
-localStorage
-.getItem(
+localStorage.getItem(
 "hockeyAddress"
 );
 
 if(saved){
 
-    document
-    .getElementById(
-    "savedAddress"
-    )
-    .innerHTML =
-    "Saved: " +
-    saved;
+document
+.getElementById(
+"savedAddress"
+)
+.innerHTML =
+"Saved: " +
+saved;
 
 }
 
