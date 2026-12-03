@@ -1,14 +1,380 @@
 <!DOCTYPE html>
 <html>
 <head>
+
 <title>Maine Hockey HQ</title>
+
+<meta charset="utf-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+    margin:0;
+    font-family:Segoe UI,sans-serif;
+    background:#0f172a;
+    color:white;
+}
+
+header{
+    background:#020617;
+    padding:20px;
+    text-align:center;
+    border-bottom:1px solid #334155;
+}
+
+.container{
+    max-width:1400px;
+    margin:auto;
+    padding:20px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:250px 1fr 300px;
+    gap:20px;
+}
+
+.card{
+    background:#1e293b;
+    border-radius:12px;
+    padding:15px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    margin-bottom:8px;
+    border:none;
+    background:#334155;
+    color:white;
+    cursor:pointer;
+    border-radius:8px;
+}
+
+button:hover{
+    background:#475569;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    margin-top:8px;
+    margin-bottom:8px;
+}
+
+.game{
+    background:#334155;
+    padding:10px;
+    border-radius:8px;
+    margin-top:10px;
+}
+
+.saved{
+    color:#22c55e;
+}
+
+@media(max-width:1000px){
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+
 </head>
 
 <body>
 
+<header>
+
 <h1>🏒 Maine Hockey HQ</h1>
 
-<p>GitHub Pages is working.</p>
+<p>
+Bruins • Fleet • Mariners • UMaine • UNE
+</p>
+
+</header>
+
+<div class="container">
+
+<div class="grid">
+
+<!-- LEFT COLUMN -->
+
+<div class="card">
+
+<h2>Home Address</h2>
+
+<input
+id="address"
+placeholder="04005"
+>
+
+<button onclick="saveAddress()">
+
+Save Address
+
+</button>
+
+<p class="saved" id="saved">
+
+No address saved
+
+</p>
+
+<hr>
+
+<h2>Teams</h2>
+
+<button onclick="showTeam('Bruins')">
+Boston Bruins
+</button>
+
+<button onclick="showTeam('Fleet')">
+Boston Fleet
+</button>
+
+<button onclick="showTeam('Mariners')">
+Maine Mariners
+</button>
+
+<button onclick="showTeam('UMaine Men')">
+UMaine Men
+</button>
+
+<button onclick="showTeam('UMaine Women')">
+UMaine Women
+</button>
+
+<button onclick="showTeam('UNE Men')">
+UNE Men
+</button>
+
+<button onclick="showTeam('UNE Women')">
+UNE Women
+</button>
+
+</div>
+
+<!-- CENTER -->
+
+<div class="card">
+
+<h2 id="teamTitle">
+
+Select a Team
+
+</h2>
+
+<div id="teamContent">
+
+Click a team on the left.
+
+</div>
+
+</div>
+
+<!-- RIGHT -->
+
+<div class="card">
+
+<h2>Weekend Planner</h2>
+
+<div id="planner">
+
+<div class="game">
+
+<strong>Maine Mariners</strong>
+
+<br>
+
+Dec 4 • 6:30 PM
+
+<br>
+
+vs Worcester Railers
+
+</div>
+
+<div class="game">
+
+<strong>UMaine Men</strong>
+
+<br>
+
+Dec 4 • 7:00 PM
+
+<br>
+
+@ New Hampshire
+
+</div>
+
+<div class="game">
+
+<strong>UNE Women</strong>
+
+<br>
+
+Dec 6 • 3:00 PM
+
+<br>
+
+@ Plattsburgh State
+
+</div>
+
+</div>
+
+<hr>
+
+<h2>Streaming</h2>
+
+<ul>
+
+<li>✅ NESN 360</li>
+
+<li>✅ FloSports</li>
+
+<li>✅ ESPN+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function saveAddress(){
+
+    const address =
+        document.getElementById(
+            "address"
+        ).value;
+
+    localStorage.setItem(
+        "address",
+        address
+    );
+
+    document.getElementById(
+        "saved"
+    ).innerHTML =
+    "Saved: " + address;
+
+}
+
+function showTeam(team){
+
+    document.getElementById(
+        "teamTitle"
+    ).innerHTML =
+    team;
+
+    const schedules = {
+
+        "Bruins":
+        `
+        <div class="game">
+        NHL Team Dashboard Coming Soon
+        </div>
+        `,
+
+        "Fleet":
+        `
+        <div class="game">
+        Season begins December 2026
+        </div>
+        `,
+
+        "Mariners":
+        `
+        <div class="game">
+        Dec 4 • 6:30 PM<br>
+        vs Worcester Railers
+        </div>
+
+        <div class="game">
+        Dec 5 • 6:05 PM<br>
+        @ Worcester Railers
+        </div>
+
+        <div class="game">
+        Dec 6 • 3:00 PM<br>
+        @ Adirondack Thunder
+        </div>
+        `,
+
+        "UMaine Men":
+        `
+        <div class="game">
+        Dec 4 • 7:00 PM<br>
+        @ New Hampshire
+        </div>
+
+        <div class="game">
+        Dec 5 • 7:00 PM<br>
+        @ New Hampshire
+        </div>
+        `,
+
+        "UMaine Women":
+        `
+        <div class="game">
+        Schedule section coming soon
+        </div>
+        `,
+
+        "UNE Men":
+        `
+        <div class="game">
+        Dec 12 • 3:00 PM<br>
+        vs Salem State
+        </div>
+        `,
+
+        "UNE Women":
+        `
+        <div class="game">
+        Dec 6 • 3:00 PM<br>
+        @ Plattsburgh State
+        </div>
+        `
+
+    };
+
+    document.getElementById(
+        "teamContent"
+    ).innerHTML =
+    schedules[team];
+
+}
+
+const saved =
+localStorage.getItem(
+    "address"
+);
+
+if(saved){
+
+    document.getElementById(
+        "saved"
+    ).innerHTML =
+    "Saved: " + saved;
+
+}
+
+</script>
 
 </body>
 </html>
