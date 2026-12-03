@@ -1,41 +1,470 @@
-[
-  {
-    "date":"2026-12-04",
-    "time":"6:30 PM",
-    "team":"Maine Mariners",
-    "opponent":"Worcester Railers",
-    "watch":"FloSports"
-  },
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maine Hockey HQ</title>
 
-  {
-    "date":"2026-12-04",
-    "time":"7:00 PM",
-    "team":"UMaine Men",
-    "opponent":"New Hampshire",
-    "watch":"ESPN+"
-  },
+<style>
 
-  {
-    "date":"2026-12-04",
-    "time":"6:30 PM",
-    "team":"UMaine Women",
-    "opponent":"New Hampshire",
-    "watch":"ESPN+"
-  },
+:root{
+  --bg:#0f172a;
+  --panel:#1e293b;
+  --card:#334155;
+  --accent:#f59e0b;
+  --text:#f8fafc;
+  --sub:#94a3b8;
+}
 
-  {
-    "date":"2026-12-05",
-    "time":"5:00 PM",
-    "team":"UMaine Women",
-    "opponent":"New Hampshire",
-    "watch":"ESPN+"
-  },
+*{
+  box-sizing:border-box;
+}
 
-  {
-    "date":"2026-12-06",
-    "time":"3:00 PM",
-    "team":"UNE Women",
-    "opponent":"Plattsburgh State",
-    "watch":"Live Stats"
-  }
-]
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Segoe UI,Arial,sans-serif;
+}
+
+header{
+  padding:20px;
+  background:#020617;
+  border-bottom:1px solid #334155;
+}
+
+h1{
+  margin:0;
+}
+
+.container{
+  max-width:1600px;
+  margin:auto;
+  padding:20px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:300px 1fr 320px;
+  gap:20px;
+}
+
+.panel{
+  background:var(--panel);
+  padding:16px;
+  border-radius:12px;
+}
+
+input,select{
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:none;
+  margin-top:8px;
+  margin-bottom:12px;
+}
+
+button{
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:8px;
+  background:#475569;
+  color:white;
+}
+
+.game{
+  background:var(--card);
+  padding:12px;
+  border-radius:10px;
+  margin-top:10px;
+}
+
+.dateHeader{
+  color:var(--accent);
+  margin-top:30px;
+  border-bottom:1px solid #475569;
+  padding-bottom:5px;
+}
+
+.teamName{
+  font-weight:bold;
+}
+
+.watch{
+  color:#86efac;
+}
+
+.small{
+  color:var(--sub);
+  font-size:.9rem;
+}
+
+.linkButton{
+  display:inline-block;
+  margin-top:6px;
+  padding:6px 10px;
+  background:#475569;
+  border-radius:6px;
+  text-decoration:none;
+  color:white;
+}
+
+@media(max-width:1200px){
+
+ .grid{
+   grid-template-columns:1fr;
+ }
+
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+
+<h1>🏒 Maine Hockey HQ</h1>
+
+<div class="small">
+Bruins • Fleet • Mariners • UMaine • UNE
+</div>
+
+</header>
+
+<div class="container">
+
+<div class="grid">
+
+<!-- LEFT -->
+
+<div class="panel">
+
+<h3>Home Address</h3>
+
+<input
+id="address"
+placeholder="04005"
+>
+
+<button onclick="saveAddress()">
+Save Address
+</button>
+
+<p id="savedAddress" class="small">
+No address saved
+</p>
+
+<hr>
+
+<h3>Team Filter</h3>
+
+<select id="teamFilter">
+
+<option value="all">
+All Teams
+</option>
+
+<option value="Boston Bruins">
+Boston Bruins
+</option>
+
+<option value="Boston Fleet">
+Boston Fleet
+</option>
+
+<option value="Maine Mariners">
+Maine Mariners
+</option>
+
+<option value="UMaine Men">
+UMaine Men
+</option>
+
+<option value="UMaine Women">
+UMaine Women
+</option>
+
+<option value="UNE Men">
+UNE Men
+</option>
+
+<option value="UNE Women">
+UNE Women
+</option>
+
+</select>
+
+<hr>
+
+<h3>Streaming</h3>
+
+<div>
+✅ NESN 360
+</div>
+
+<div>
+✅ FloSports
+</div>
+
+<div>
+✅ ESPN+
+</div>
+
+</div>
+
+<!-- CENTER -->
+
+<div class="panel">
+
+<h2>
+Upcoming Games
+</h2>
+
+<div id="gamesList">
+
+Loading schedules...
+
+</div>
+
+</div>
+
+<!-- RIGHT -->
+
+<div class="panel">
+
+<h2>
+Schedule Sources
+</h2>
+
+<div class="small">
+
+Boston Bruins<br>
+Boston Fleet<br>
+Maine Mariners<br>
+UMaine Men<br>
+UMaine Women<br>
+UNE Men<br>
+UNE Women
+
+</div>
+
+<hr>
+
+<h2>
+Future Features
+</h2>
+
+<div class="small">
+
+✓ Standings
+
+<br>
+
+✓ Distance calculations
+
+<br>
+
+✓ Google Maps
+
+<br>
+
+✓ Live updates
+
+<br>
+
+✓ Nearby game finder
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let games = [];
+
+async function loadGames(){
+
+    try{
+
+        const response =
+        await fetch("games.json");
+
+        games =
+        await response.json();
+
+        renderGames();
+
+    }
+    catch(err){
+
+        document
+        .getElementById(
+        "gamesList"
+        )
+        .innerHTML =
+        "Cannot load games.json";
+
+    }
+
+}
+
+function renderGames(){
+
+    const selected =
+    document
+    .getElementById(
+    "teamFilter"
+    )
+    .value;
+
+    let filtered =
+
+    selected === "all"
+    ? games
+    : games.filter(
+      g => g.team === selected
+    );
+
+    filtered.sort(
+    (a,b)=>
+    new Date(a.date) -
+    new Date(b.date)
+    );
+
+    let html = "";
+
+    let currentDate = "";
+
+    filtered.forEach(game=>{
+
+        const prettyDate =
+
+        new Date(game.date)
+        .toLocaleDateString(
+            "en-US",
+            {
+                weekday:"long",
+                month:"long",
+                day:"numeric"
+            }
+        );
+
+        if(game.date !== currentDate){
+
+            currentDate =
+            game.date;
+
+            html +=
+            `
+            <h3 class="dateHeader">
+            ${prettyDate}
+            </h3>
+            `;
+        }
+
+        html +=
+
+        `
+        <div class="game">
+
+        <div class="teamName">
+        ${game.team}
+        </div>
+
+        <div>
+        ${game.time}
+        </div>
+
+        <div>
+        ${game.opponent}
+        </div>
+
+        <div class="watch">
+        📺 ${game.watch}
+        </div>
+
+        </div>
+        `;
+
+    });
+
+    if(filtered.length===0){
+
+      html =
+      "No games found.";
+
+    }
+
+    document
+    .getElementById(
+    "gamesList"
+    )
+    .innerHTML = html;
+
+}
+
+document
+.getElementById(
+"teamFilter"
+)
+.addEventListener(
+"change",
+renderGames
+);
+
+function saveAddress(){
+
+    const address =
+    document
+    .getElementById(
+    "address"
+    )
+    .value;
+
+    localStorage
+    .setItem(
+    "hockeyAddress",
+    address
+    );
+
+    document
+    .getElementById(
+    "savedAddress"
+    )
+    .innerHTML =
+    "Saved: " +
+    address;
+
+}
+
+const saved =
+
+localStorage
+.getItem(
+"hockeyAddress"
+);
+
+if(saved){
+
+    document
+    .getElementById(
+    "savedAddress"
+    )
+    .innerHTML =
+    "Saved: " +
+    saved;
+
+}
+
+loadGames();
+
+</script>
+
+</body>
+</html>
