@@ -1,30 +1,30 @@
 [
   {
     "team":"Boston Bruins",
-    "record":"Loading..."
+    "record":"NHL"
   },
   {
     "team":"Boston Fleet",
-    "record":"Loading..."
+    "record":"PWHL"
   },
   {
     "team":"Maine Mariners",
-    "record":"Loading..."
+    "record":"ECHL"
   },
   {
     "team":"UMaine Men",
-    "record":"Loading..."
+    "record":"Hockey East"
   },
   {
     "team":"UMaine Women",
-    "record":"Loading..."
+    "record":"Hockey East"
   },
   {
     "team":"UNE Men",
-    "record":"Loading..."
+    "record":"CNE"
   },
   {
     "team":"UNE Women",
-    "record":"Loading..."
+    "record":"CNE"
   }
 ]
