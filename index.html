@@ -1,91 +1,78 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Maine Hockey HQ</title>
 
-<meta charset="utf-8">
-
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-
 <style>
-
 body{
-    margin:0;
-    font-family:Segoe UI,sans-serif;
-    background:#0f172a;
-    color:white;
+margin:0;
+font-family:Segoe UI,sans-serif;
+background:#0f172a;
+color:white;
 }
 
 header{
-    background:#020617;
-    padding:20px;
-    text-align:center;
-    border-bottom:1px solid #334155;
+background:#020617;
+padding:20px;
+border-bottom:1px solid #334155;
 }
 
 .container{
-    max-width:1400px;
-    margin:auto;
-    padding:20px;
+max-width:1600px;
+margin:auto;
+padding:20px;
 }
 
 .grid{
-    display:grid;
-    grid-template-columns:250px 1fr 300px;
-    gap:20px;
+display:grid;
+grid-template-columns:300px 1fr 300px;
+gap:20px;
 }
 
-.card{
-    background:#1e293b;
-    border-radius:12px;
-    padding:15px;
+.panel{
+background:#1e293b;
+padding:15px;
+border-radius:10px;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin-bottom:10px;
+border:none;
+border-radius:8px;
 }
 
 button{
-    width:100%;
-    padding:10px;
-    margin-bottom:8px;
-    border:none;
-    background:#334155;
-    color:white;
-    cursor:pointer;
-    border-radius:8px;
-}
-
-button:hover{
-    background:#475569;
-}
-
-input{
-    width:100%;
-    padding:10px;
-    border:none;
-    border-radius:8px;
-    margin-top:8px;
-    margin-bottom:8px;
+width:100%;
+padding:10px;
+border:none;
+border-radius:8px;
+background:#475569;
+color:white;
 }
 
 .game{
-    background:#334155;
-    padding:10px;
-    border-radius:8px;
-    margin-top:10px;
+background:#334155;
+padding:12px;
+border-radius:8px;
+margin-top:10px;
 }
 
-.saved{
-    color:#22c55e;
+.dateHeader{
+color:#f59e0b;
+margin-top:25px;
+border-bottom:1px solid #475569;
+padding-bottom:5px;
 }
 
-@media(max-width:1000px){
-
-    .grid{
-        grid-template-columns:1fr;
-    }
-
+@media(max-width:1200px){
+.grid{
+grid-template-columns:1fr;
 }
-
+}
 </style>
 
 </head>
@@ -96,9 +83,9 @@ input{
 
 <h1>🏒 Maine Hockey HQ</h1>
 
-<p>
+<div>
 Bruins • Fleet • Mariners • UMaine • UNE
-</p>
+</div>
 
 </header>
 
@@ -106,11 +93,9 @@ Bruins • Fleet • Mariners • UMaine • UNE
 
 <div class="grid">
 
-<!-- LEFT COLUMN -->
+<div class="panel">
 
-<div class="card">
-
-<h2>Home Address</h2>
+<h3>Home Address</h3>
 
 <input
 id="address"
@@ -118,134 +103,88 @@ placeholder="04005"
 >
 
 <button onclick="saveAddress()">
-
 Save Address
-
 </button>
 
-<p class="saved" id="saved">
-
+<p id="savedAddress">
 No address saved
-
 </p>
 
 <hr>
 
-<h2>Teams</h2>
+<h3>Team Filter</h3>
 
-<button onclick="showTeam('Bruins')">
+<select id="teamFilter">
+
+<option value="all">
+All Teams
+</option>
+
+<option value="Boston Bruins">
 Boston Bruins
-</button>
+</option>
 
-<button onclick="showTeam('Fleet')">
+<option value="Boston Fleet">
 Boston Fleet
-</button>
+</option>
 
-<button onclick="showTeam('Mariners')">
+<option value="Maine Mariners">
 Maine Mariners
-</button>
+</option>
 
-<button onclick="showTeam('UMaine Men')">
+<option value="UMaine Men">
 UMaine Men
-</button>
+</option>
 
-<button onclick="showTeam('UMaine Women')">
+<option value="UMaine Women">
 UMaine Women
-</button>
+</option>
 
-<button onclick="showTeam('UNE Men')">
+<option value="UNE Men">
 UNE Men
-</button>
+</option>
 
-<button onclick="showTeam('UNE Women')">
+<option value="UNE Women">
 UNE Women
-</button>
+</option>
+
+</select>
 
 </div>
 
-<!-- CENTER -->
+<div class="panel">
 
-<div class="card">
-
-<h2 id="teamTitle">
-
-Select a Team
-
+<h2>
+Upcoming Games
 </h2>
 
-<div id="teamContent">
+<div id="gamesList">
 
-Click a team on the left.
-
-</div>
-
-</div>
-
-<!-- RIGHT -->
-
-<div class="card">
-
-<h2>Weekend Planner</h2>
-
-<div id="planner">
-
-<div class="game">
-
-<strong>Maine Mariners</strong>
-
-<br>
-
-Dec 4 • 6:30 PM
-
-<br>
-
-vs Worcester Railers
-
-</div>
-
-<div class="game">
-
-<strong>UMaine Men</strong>
-
-<br>
-
-Dec 4 • 7:00 PM
-
-<br>
-
-@ New Hampshire
-
-</div>
-
-<div class="game">
-
-<strong>UNE Women</strong>
-
-<br>
-
-Dec 6 • 3:00 PM
-
-<br>
-
-@ Plattsburgh State
+Loading schedules...
 
 </div>
 
 </div>
 
-<hr>
+<div class="panel">
 
-<h2>Streaming</h2>
+<h2>
+Streaming
+</h2>
 
-<ul>
+<div>
 
-<li>✅ NESN 360</li>
+✅ NESN 360
 
-<li>✅ FloSports</li>
+<br><br>
 
-<li>✅ ESPN+</li>
+✅ FloSports
 
-</ul>
+<br><br>
+
+✅ ESPN+
+
+</div>
 
 </div>
 
@@ -255,124 +194,163 @@ Dec 6 • 3:00 PM
 
 <script>
 
+let games=[];
+
+async function loadGames(){
+
+const response=
+await fetch(
+"games.json"
+);
+
+games=
+await response.json();
+
+renderGames();
+
+}
+
+function renderGames(){
+
+const selected=
+document
+.getElementById(
+"teamFilter"
+)
+.value;
+
+const filtered=
+
+selected==="all"
+? games
+: games.filter(
+g=>g.team===selected
+);
+
+filtered.sort(
+(a,b)=>
+new Date(a.date)
+-
+new Date(b.date)
+);
+
+let html="";
+let currentDate="";
+
+filtered.forEach(game=>{
+
+let prettyDate=
+
+new Date(game.date)
+.toLocaleDateString(
+"en-US",
+{
+weekday:"long",
+month:"long",
+day:"numeric"
+}
+);
+
+if(game.date!==currentDate){
+
+currentDate=
+game.date;
+
+html+=`
+
+<h3 class="dateHeader">
+${prettyDate}
+</h3>
+
+`;
+
+}
+
+html+=`
+
+<div class="game">
+
+<strong>
+${game.team}
+</strong>
+
+<br>
+
+${game.time}
+
+<br>
+
+${game.opponent}
+
+<br>
+
+📺 ${game.watch}
+
+</div>
+
+`;
+
+});
+
+document
+.getElementById(
+"gamesList"
+)
+.innerHTML=html;
+
+}
+
+document
+.getElementById(
+"teamFilter"
+)
+.addEventListener(
+"change",
+renderGames
+);
+
 function saveAddress(){
 
-    const address =
-        document.getElementById(
-            "address"
-        ).value;
+const address=
+document
+.getElementById(
+"address"
+)
+.value;
 
-    localStorage.setItem(
-        "address",
-        address
-    );
+localStorage
+.setItem(
+"hockeyAddress",
+address
+);
 
-    document.getElementById(
-        "saved"
-    ).innerHTML =
-    "Saved: " + address;
-
-}
-
-function showTeam(team){
-
-    document.getElementById(
-        "teamTitle"
-    ).innerHTML =
-    team;
-
-    const schedules = {
-
-        "Bruins":
-        `
-        <div class="game">
-        NHL Team Dashboard Coming Soon
-        </div>
-        `,
-
-        "Fleet":
-        `
-        <div class="game">
-        Season begins December 2026
-        </div>
-        `,
-
-        "Mariners":
-        `
-        <div class="game">
-        Dec 4 • 6:30 PM<br>
-        vs Worcester Railers
-        </div>
-
-        <div class="game">
-        Dec 5 • 6:05 PM<br>
-        @ Worcester Railers
-        </div>
-
-        <div class="game">
-        Dec 6 • 3:00 PM<br>
-        @ Adirondack Thunder
-        </div>
-        `,
-
-        "UMaine Men":
-        `
-        <div class="game">
-        Dec 4 • 7:00 PM<br>
-        @ New Hampshire
-        </div>
-
-        <div class="game">
-        Dec 5 • 7:00 PM<br>
-        @ New Hampshire
-        </div>
-        `,
-
-        "UMaine Women":
-        `
-        <div class="game">
-        Schedule section coming soon
-        </div>
-        `,
-
-        "UNE Men":
-        `
-        <div class="game">
-        Dec 12 • 3:00 PM<br>
-        vs Salem State
-        </div>
-        `,
-
-        "UNE Women":
-        `
-        <div class="game">
-        Dec 6 • 3:00 PM<br>
-        @ Plattsburgh State
-        </div>
-        `
-
-    };
-
-    document.getElementById(
-        "teamContent"
-    ).innerHTML =
-    schedules[team];
+document
+.getElementById(
+"savedAddress"
+)
+.innerHTML=
+"Saved: "+address;
 
 }
 
-const saved =
-localStorage.getItem(
-    "address"
+const saved=
+localStorage
+.getItem(
+"hockeyAddress"
 );
 
 if(saved){
 
-    document.getElementById(
-        "saved"
-    ).innerHTML =
-    "Saved: " + saved;
+document
+.getElementById(
+"savedAddress"
+)
+.innerHTML=
+"Saved: "+saved;
 
 }
+
+loadGames();
 
 </script>
 
