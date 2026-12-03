@@ -3,76 +3,79 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Maine Hockey HQ</title>
 
 <style>
+
 body{
-margin:0;
-font-family:Segoe UI,sans-serif;
-background:#0f172a;
-color:white;
+    margin:0;
+    background:#0f172a;
+    color:white;
+    font-family:Segoe UI,sans-serif;
 }
 
 header{
-background:#020617;
-padding:20px;
-border-bottom:1px solid #334155;
+    padding:20px;
+    background:#020617;
+    border-bottom:1px solid #334155;
 }
 
 .container{
-max-width:1600px;
-margin:auto;
-padding:20px;
+    max-width:1600px;
+    margin:auto;
+    padding:20px;
 }
 
 .grid{
-display:grid;
-grid-template-columns:300px 1fr 300px;
-gap:20px;
+    display:grid;
+    grid-template-columns:250px 1fr 320px;
+    gap:20px;
 }
 
 .panel{
-background:#1e293b;
-padding:15px;
-border-radius:10px;
+    background:#1e293b;
+    border-radius:12px;
+    padding:16px;
 }
 
-input,select{
-width:100%;
-padding:10px;
-margin-bottom:10px;
-border:none;
-border-radius:8px;
-}
-
-button{
-width:100%;
-padding:10px;
-border:none;
-border-radius:8px;
-background:#475569;
-color:white;
-}
-
-.game{
-background:#334155;
-padding:12px;
-border-radius:8px;
-margin-top:10px;
+select{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:8px;
 }
 
 .dateHeader{
-color:#f59e0b;
-margin-top:25px;
-border-bottom:1px solid #475569;
-padding-bottom:5px;
+    color:#f59e0b;
+    margin-top:25px;
+    border-bottom:1px solid #475569;
+    padding-bottom:5px;
+}
+
+.game{
+    background:#334155;
+    padding:12px;
+    border-radius:10px;
+    margin-top:12px;
+}
+
+.team{
+    font-weight:bold;
+}
+
+.small{
+    color:#94a3b8;
 }
 
 @media(max-width:1200px){
+
 .grid{
-grid-template-columns:1fr;
+    grid-template-columns:1fr;
 }
+
 }
+
 </style>
 
 </head>
@@ -83,8 +86,8 @@ grid-template-columns:1fr;
 
 <h1>🏒 Maine Hockey HQ</h1>
 
-<div>
-Bruins • Fleet • Mariners • UMaine • UNE
+<div class="small">
+Based in ZIP 04005
 </div>
 
 </header>
@@ -93,26 +96,11 @@ Bruins • Fleet • Mariners • UMaine • UNE
 
 <div class="grid">
 
+<!-- LEFT -->
+
 <div class="panel">
 
-<h3>Home Address</h3>
-
-<input
-id="address"
-placeholder="04005"
->
-
-<button onclick="saveAddress()">
-Save Address
-</button>
-
-<p id="savedAddress">
-No address saved
-</p>
-
-<hr>
-
-<h3>Team Filter</h3>
+<h3>Filter Team</h3>
 
 <select id="teamFilter">
 
@@ -150,7 +138,31 @@ UNE Women
 
 </select>
 
+<hr>
+
+<h3>Teams Tracked</h3>
+
+<div class="small">
+
+Boston Bruins<br><br>
+
+Boston Fleet<br><br>
+
+Maine Mariners<br><br>
+
+UMaine Men<br><br>
+
+UMaine Women<br><br>
+
+UNE Men<br><br>
+
+UNE Women
+
 </div>
+
+</div>
+
+<!-- CENTER -->
 
 <div class="panel">
 
@@ -166,23 +178,48 @@ Loading schedules...
 
 </div>
 
+<!-- RIGHT -->
+
 <div class="panel">
 
 <h2>
-Streaming
+Standings
 </h2>
 
-<div>
+<div class="small">
 
-✅ NESN 360
-
-<br><br>
-
-✅ FloSports
+Boston Bruins<br>
+Loading...
 
 <br><br>
 
-✅ ESPN+
+Boston Fleet<br>
+Loading...
+
+<br><br>
+
+Maine Mariners<br>
+Loading...
+
+<br><br>
+
+UMaine Men<br>
+Loading...
+
+<br><br>
+
+UMaine Women<br>
+Loading...
+
+<br><br>
+
+UNE Men<br>
+Loading...
+
+<br><br>
+
+UNE Women<br>
+Loading...
 
 </div>
 
@@ -198,12 +235,10 @@ let games=[];
 
 async function loadGames(){
 
-const response=
-await fetch(
-"games.json"
-);
+const response =
+await fetch("games.json");
 
-games=
+games =
 await response.json();
 
 renderGames();
@@ -212,33 +247,34 @@ renderGames();
 
 function renderGames(){
 
-const selected=
+const selected =
+
 document
 .getElementById(
 "teamFilter"
 )
 .value;
 
-const filtered=
+let filtered =
 
-selected==="all"
+selected === "all"
 ? games
 : games.filter(
-g=>g.team===selected
+g => g.team === selected
 );
 
 filtered.sort(
 (a,b)=>
-new Date(a.date)
--
+new Date(a.date) -
 new Date(b.date)
 );
 
-let html="";
-let currentDate="";
+let html = "";
+
+let currentDate = "";
 
 filtered.forEach(game=>{
-  
+
 const parts =
 game.date.split("-");
 
@@ -257,14 +293,13 @@ month:"long",
 day:"numeric"
 }
 );
-  
+
 if(game.date!==currentDate){
 
-  ...
-currentDate=
+currentDate =
 game.date;
 
-html+=`
+html += `
 
 <h3 class="dateHeader">
 ${prettyDate}
@@ -274,15 +309,13 @@ ${prettyDate}
 
 }
 
-html+=`
+html += `
 
 <div class="game">
 
-<strong>
+<div class="team">
 ${game.team}
-</strong>
-
-<br>
+</div>
 
 ${game.time}
 
@@ -304,7 +337,8 @@ document
 .getElementById(
 "gamesList"
 )
-.innerHTML=html;
+.innerHTML =
+html;
 
 }
 
@@ -316,47 +350,6 @@ document
 "change",
 renderGames
 );
-
-function saveAddress(){
-
-const address=
-document
-.getElementById(
-"address"
-)
-.value;
-
-localStorage
-.setItem(
-"hockeyAddress",
-address
-);
-
-document
-.getElementById(
-"savedAddress"
-)
-.innerHTML=
-"Saved: "+address;
-
-}
-
-const saved=
-localStorage
-.getItem(
-"hockeyAddress"
-);
-
-if(saved){
-
-document
-.getElementById(
-"savedAddress"
-)
-.innerHTML=
-"Saved: "+saved;
-
-}
 
 loadGames();
 
