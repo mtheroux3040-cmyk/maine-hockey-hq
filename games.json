@@ -1,0 +1,41 @@
+[
+  {
+    "date":"2026-12-04",
+    "time":"6:30 PM",
+    "team":"Maine Mariners",
+    "opponent":"Worcester Railers",
+    "watch":"FloSports"
+  },
+
+  {
+    "date":"2026-12-04",
+    "time":"7:00 PM",
+    "team":"UMaine Men",
+    "opponent":"New Hampshire",
+    "watch":"ESPN+"
+  },
+
+  {
+    "date":"2026-12-04",
+    "time":"6:30 PM",
+    "team":"UMaine Women",
+    "opponent":"New Hampshire",
+    "watch":"ESPN+"
+  },
+
+  {
+    "date":"2026-12-05",
+    "time":"5:00 PM",
+    "team":"UMaine Women",
+    "opponent":"New Hampshire",
+    "watch":"ESPN+"
+  },
+
+  {
+    "date":"2026-12-06",
+    "time":"3:00 PM",
+    "team":"UNE Women",
+    "opponent":"Plattsburgh State",
+    "watch":"Live Stats"
+  }
+]
