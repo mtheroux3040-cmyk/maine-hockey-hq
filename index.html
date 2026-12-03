@@ -238,10 +238,17 @@ let html="";
 let currentDate="";
 
 filtered.forEach(game=>{
+  
+const parts =
+game.date.split("-");
 
-let prettyDate=
+let prettyDate =
 
-new Date(game.date)
+new Date(
+parts[0],
+parts[1]-1,
+parts[2]
+)
 .toLocaleDateString(
 "en-US",
 {
@@ -250,9 +257,10 @@ month:"long",
 day:"numeric"
 }
 );
-
+  
 if(game.date!==currentDate){
 
+  ...
 currentDate=
 game.date;
 
