@@ -1,52 +1,171 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Maine Hockey HQ</title>
-
 <style>
-body{margin:0;background:#0f172a;color:#fff;font-family:Segoe UI,sans-serif}
-header{background:#020617;padding:15px;border-bottom:1px solid #334155}
+body{margin:0;background:#0b1736;color:#fff;font-family:Segoe UI,sans-serif}
+header{background:#081126;padding:15px;border-bottom:1px solid #334155}
 h1{margin:0}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:#111827}
-.tabs button{background:#334155;color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer}
+small{color:#94a3b8}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:10px;background:#111827}
+.tabs button{background:#334155;color:#fff;border:none;padding:10px 12px;border-radius:8px;cursor:pointer}
 .tabs button:hover{background:#475569}
 .container{padding:15px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 .card{background:#1e293b;padding:15px;border-radius:10px}
-.game,.item{background:#334155;padding:10px;border-radius:8px;margin-top:8px}
+.item{background:#334155;padding:10px;border-radius:8px;margin:8px 0}
+.date{color:#f59e0b;margin-top:20px}
 .hidden{display:none}
-.date{color:#f59e0b;margin-top:18px}
 a{color:#93c5fd}
 @media(max-width:900px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
 
 <header>
 <h1>🏒 Maine Hockey HQ</h1>
-<div id="updated"></div>
+<small id="updated"></small>
 </header>
 
 <div class="tabs">
-<button onclick="homeView()">HOME</button>
-<button onclick="teamView('Boston Bruins')">BRUINS</button>
-<button onclick="teamView('Boston Fleet')">FLEET</button>
-<button onclick="teamView('Maine Mariners')">MARINERS</button>
-<button onclick="teamView('UMaine Men')">UM MEN</button>
-<button onclick="teamView('UMaine Women')">UM WOMEN</button>
-<button onclick="teamView('UNE Men')">UNE MEN</button>
-<button onclick="teamView('UNE Women')">UNE WOMEN</button>
+<button onclick="showHome()">HOME</button>
+<button onclick="showTeam('Boston Bruins')">BOSTON BRUINS</button>
+<button onclick="showTeam('Boston Fleet')">BOSTON FLEET</button>
+<button onclick="showTeam('Maine Mariners')">MAINE MARINERS</button>
+<button onclick="showTeam('UMaine Men')">UMAINE MEN</button>
+<button onclick="showTeam('UMaine Women')">UMAINE WOMEN</button>
+<button onclick="showTeam('UNE Men')">UNE MEN</button>
+<button onclick="showTeam('UNE Women')">UNE WOMEN</button>
 </div>
 
 <div class="container">
 
-<div id="home">
+<div id="homePage">
 
 <div class="grid">
 
 <div class="card">
 <h2>🔴 Live Scores</h2>
-<div id="liveScores
+<div id="liveScores"></div>
+</div>
+
+<div class="card">
+<h2>📊 Standings</h2>
+<div id="standings"></div>
+</div>
+
+</div>
+
+<div class="card" style="margin-top:15px">
+<h2>📅 Upcoming Games</h2>
+<div id="schedule"></div>
+</div>
+
+</div>
+
+<div id="teamPage" class="hidden">
+<div class="card">
+<h2 id="teamTitle"></h2>
+<p><a id="teamLink" target="_blank">Official Schedule</a></p>
+<div id="teamGames"></div>
+</div>
+</div>
+
+</div>
+
+<script>
+let games=[],standings=[],scores=[],links=[];
+
+async function loadData(){
+games=await fetch("games.json").then(r=>r.json());
+standings=await fetch("standings.json").then(r=>r.json());
+scores=await fetch("live_scores.json").then(r=>r.json());
+links=await fetch("links.json").then(r=>r.json());
+
+document.getElementById("updated").innerText=
+"Last Updated: "+new Date().toLocaleString();
+
+renderScores();
+renderStandings();
+renderSchedule();
+}
+
+function renderScores(){
+let h="";
+scores.forEach(s=>{
+h+=`<div class="item"><b>${s.team}</b><br>
+${s.opponent}<br>${s.score}<br>${s.status}</div>`;
+});
+document.getElementById("liveScores").innerHTML=h;
+}
+
+function renderStandings(){
+let h="";
+standings.forEach(s=>{
+h+=`<div class="item"><b>${s.team}</b><br>${s.record}</div>`;
+});
+document.getElementById("standings").innerHTML=h;
+}
+
+function renderSchedule(){
+games.sort((a,b)=>new Date(a.date)-new Date(b.date));
+let h="",current="";
+games.forEach(g=>{
+if(current!==g.date){
+current=g.date;
+h+=`<h3 class="date">${g.date}</h3>`;
+}
+let home=g.opponent.includes("@")?"🚌 Away":"🏠 Home";
+h+=`<div class="item">
+<b>${g.team}</b><br>
+${home}<br>
+${g.time}<br>
+${g.opponent}<br>
+📺 ${g.watch}
+</div>`;
+});
+document.getElementById("schedule").innerHTML=h;
+}
+
+function showHome(){
+document.getElementById("homePage").classList.remove("hidden");
+document.getElementById("teamPage").classList.add("hidden");
+}
+
+function showTeam(team){
+
+document.getElementById("homePage").classList.add("hidden");
+document.getElementById("teamPage").classList.remove("hidden");
+
+let name=team;
+if(team==="UNE Men") name="University of New England Men";
+if(team==="UNE Women") name="University of New England Women";
+
+document.getElementById("teamTitle").innerText=name;
+
+let link=links.find(x=>x.team===team);
+if(link) document.getElementById("teamLink").href=link.url;
+
+let h="";
+
+games.filter(g=>g.team===team).forEach(g=>{
+let home=g.opponent.includes("@")?"🚌 Away":"🏠 Home";
+h+=`<div class="item">
+${home}<br>
+<b>${g.time}</b><br>
+${g.opponent}<br>
+📺 ${g.watch}
+</div>`;
+});
+
+document.getElementById("teamGames").innerHTML=h || "<div class='item'>No games found.</div>";
+}
+
+loadData();
+setInterval(loadData,60000);
+</script>
+
+</body>
+</html>
