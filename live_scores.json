@@ -1,0 +1,44 @@
+[
+  {
+    "team":"Boston Bruins",
+    "status":"No Game",
+    "score":"-",
+    "opponent":"-"
+  },
+  {
+    "team":"Boston Fleet",
+    "status":"No Game",
+    "score":"-",
+    "opponent":"-"
+  },
+  {
+    "team":"Maine Mariners",
+    "status":"No Game",
+    "score":"-",
+    "opponent":"-"
+  },
+  {
+    "team":"UMaine Men",
+    "status":"No Game",
+    "score":"-",
+    "opponent":"-"
+  },
+  {
+    "team":"UMaine Women",
+    "status":"No Game",
+    "score":"-",
+    "opponent":"-"
+  },
+  {
+    "team":"UNE Men",
+    "status":"No Game",
+    "score":"-",
+    "opponent":"-"
+  },
+  {
+    "team":"UNE Women",
+    "status":"No Game",
+    "score":"-",
+    "opponent":"-"
+  }
+]
