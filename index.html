@@ -1,76 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Maine Hockey HQ</title>
 
 <style>
-body{
-    margin:0;
-    background:#0f172a;
-    color:white;
-    font-family:Segoe UI,sans-serif;
-}
+body{margin:0;background:#0f172a;color:#fff;font-family:Segoe UI,sans-serif}
+header{background:#020617;padding:15px;border-bottom:1px solid #334155}
+h1{margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:#111827}
+.tabs button{background:#334155;color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer}
+.tabs button:hover{background:#475569}
+.container{padding:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.card{background:#1e293b;padding:15px;border-radius:10px}
+.game,.item{background:#334155;padding:10px;border-radius:8px;margin-top:8px}
+.hidden{display:none}
+.date{color:#f59e0b;margin-top:18px}
+a{color:#93c5fd}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
 
-header{
-    background:#020617;
-    padding:15px;
-    border-bottom:1px solid #334155;
-}
+<body>
 
-h1{
-    margin:0;
-}
+<header>
+<h1>🏒 Maine Hockey HQ</h1>
+<div id="updated"></div>
+</header>
 
-.tabs{
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-    padding:12px;
-    background:#111827;
-}
+<div class="tabs">
+<button onclick="homeView()">HOME</button>
+<button onclick="teamView('Boston Bruins')">BRUINS</button>
+<button onclick="teamView('Boston Fleet')">FLEET</button>
+<button onclick="teamView('Maine Mariners')">MARINERS</button>
+<button onclick="teamView('UMaine Men')">UM MEN</button>
+<button onclick="teamView('UMaine Women')">UM WOMEN</button>
+<button onclick="teamView('UNE Men')">UNE MEN</button>
+<button onclick="teamView('UNE Women')">UNE WOMEN</button>
+</div>
 
-.tabs button{
-    border:none;
-    background:#334155;
-    color:white;
-    padding:10px 14px;
-    border-radius:8px;
-    cursor:pointer;
-}
+<div class="container">
 
-.tabs button:hover{
-    background:#475569;
-}
+<div id="home">
 
-.container{
-    padding:15px;
-}
+<div class="grid">
 
-.two-col{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:16px;
-}
-
-.card{
-    background:#1e293b;
-    padding:15px;
-    border-radius:10px;
-}
-
-.game{
-    background:#334155;
-    padding:10px;
-    margin-top:8px;
-    border-radius:8px;
-}
-
-.date{
-    color:#f59e0b;
-    margin-top:20px;
-}
-
-.hidden{
-    display:none
+<div class="card">
+<h2>🔴 Live Scores</h2>
+<div id="liveScores
