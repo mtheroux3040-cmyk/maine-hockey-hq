@@ -1,0 +1,30 @@
+[
+  {
+    "team":"Boston Bruins",
+    "url":"https://www.nhl.com/bruins/team/full-broadcast-schedule"
+  },
+  {
+    "team":"Boston Fleet",
+    "url":"https://www.thepwhl.com/en/teams/boston-fleet/schedule"
+  },
+  {
+    "team":"Maine Mariners",
+    "url":"https://mainemariners.com/list-schedule"
+  },
+  {
+    "team":"UMaine Men",
+    "url":"https://goblackbears.com/sports/mens-ice-hockey/schedule"
+  },
+  {
+    "team":"UMaine Women",
+    "url":"https://goblackbears.com/sports/womens-ice-hockey/schedule"
+  },
+  {
+    "team":"UNE Men",
+    "url":"https://athletics.une.edu/sports/mens-ice-hockey/schedule/2026-2027"
+  },
+  {
+    "team":"UNE Women",
+    "url":"https://athletics.une.edu/sports/womens-ice-hockey/schedule/2026-2027"
+  }
+]
