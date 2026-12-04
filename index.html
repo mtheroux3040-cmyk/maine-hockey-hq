@@ -2,11 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Maine Hockey HQ</title>
 
 <style>
-
 body{
     margin:0;
     background:#0f172a;
@@ -16,291 +15,62 @@ body{
 
 header{
     background:#020617;
-    padding:20px;
+    padding:15px;
     border-bottom:1px solid #334155;
 }
 
+h1{
+    margin:0;
+}
+
+.tabs{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    padding:12px;
+    background:#111827;
+}
+
+.tabs button{
+    border:none;
+    background:#334155;
+    color:white;
+    padding:10px 14px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.tabs button:hover{
+    background:#475569;
+}
+
 .container{
-    max-width:1600px;
-    margin:auto;
-    padding:20px;
+    padding:15px;
 }
 
-.grid{
+.two-col{
     display:grid;
-    grid-template-columns:250px 1fr 300px;
-    gap:20px;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
 }
 
-.panel{
+.card{
     background:#1e293b;
     padding:15px;
     border-radius:10px;
 }
 
-select{
-    width:100%;
+.game{
+    background:#334155;
     padding:10px;
-    border:none;
+    margin-top:8px;
     border-radius:8px;
 }
 
-.dateHeader{
+.date{
     color:#f59e0b;
-    margin-top:25px;
-    border-bottom:1px solid #475569;
-    padding-bottom:5px;
+    margin-top:20px;
 }
 
-.game{
-    background:#334155;
-    padding:12px;
-    border-radius:10px;
-    margin-top:10px;
-}
-
-.small{
-    color:#94a3b8;
-}
-
-@media(max-width:1200px){
-
-.grid{
-    grid-template-columns:1fr;
-}
-
-}
-
-</style>
-
-</head>
-<body>
-
-<header>
-
-<h1>🏒 Maine Hockey HQ</h1>
-
-<div class="small">
-Local Hockey Hub • ZIP 04005
-</div>
-
-</header>
-
-<div class="container">
-
-<div class="grid">
-
-<div class="panel">
-
-<h3>Team Filter</h3>
-
-<select id="teamFilter">
-
-<option value="all">All Teams</option>
-
-<option value="Boston Bruins">Boston Bruins</option>
-
-<option value="Boston Fleet">Boston Fleet</option>
-
-<option value="Maine Mariners">Maine Mariners</option>
-
-<option value="UMaine Men">UMaine Men</option>
-
-<option value="UMaine Women">UMaine Women</option>
-
-<option value="UNE Men">UNE Men</option>
-
-<option value="UNE Women">UNE Women</option>
-
-</select>
-
-</div>
-
-<div class="panel">
-
-<h2>Upcoming Games</h2>
-
-<div id="gamesList">
-Loading games...
-</div>
-
-</div>
-
-<div class="panel">
-
-<h2>Standings</h2>
-
-<div id="standingsList">
-Loading standings...
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-<script>
-
-let games = [];
-let standings = [];
-
-async function loadGames(){
-
-const response =
-await fetch("games.json");
-
-games =
-await response.json();
-
-renderGames();
-
-}
-
-async function loadStandings(){
-
-const response =
-await fetch("standings.json");
-
-standings =
-await response.json();
-
-renderStandings();
-
-}
-
-function renderGames(){
-
-const selected =
-document
-.getElementById(
-"teamFilter"
-)
-.value;
-
-const filtered =
-
-selected === "all"
-? games
-: games.filter(
-g => g.team === selected
-);
-
-let currentDate = "";
-let html = "";
-
-filtered.forEach(game=>{
-
-const parts =
-game.date.split("-");
-
-const prettyDate =
-
-new Date(
-parts[0],
-parts[1]-1,
-parts[2]
-)
-.toLocaleDateString(
-"en-US",
-{
-weekday:"long",
-month:"long",
-day:"numeric"
-}
-);
-
-if(game.date !== currentDate){
-
-currentDate =
-game.date;
-
-html +=
-`
-<h3 class="dateHeader">
-${prettyDate}
-</h3>
-`;
-
-}
-
-html +=
-`
-<div class="game">
-
-<strong>
-${game.team}
-</strong>
-
-<br>
-
-${game.time}
-
-<br>
-
-${game.opponent}
-
-<br>
-
-📺 ${game.watch}
-
-</div>
-`;
-
-});
-
-document
-.getElementById(
-"gamesList"
-)
-.innerHTML = html;
-
-}
-
-function renderStandings(){
-
-let html = "";
-
-standings.forEach(team=>{
-
-html +=
-`
-<div class="game">
-
-<strong>
-${team.team}
-</strong>
-
-<br>
-
-${team.record}
-
-</div>
-`;
-
-});
-
-document
-.getElementById(
-"standingsList"
-)
-.innerHTML = html;
-
-}
-
-document
-.getElementById(
-"teamFilter"
-)
-.addEventListener(
-"change",
-renderGames
-);
-
-loadGames();
-loadStandings();
-
-</script>
-
-</body>
-</html>
+.hidden{
+    display:none
